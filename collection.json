@@ -1,0 +1,859 @@
+{
+	"info": {
+		"_postman_id": "f4ea11c1-a145-474b-b437-c145c4a5be9e",
+		"name": "QA Engineer Challenge",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "44452864",
+		"_collection_link": "https://curialiglesias-5089535.postman.co/workspace/Curial-Iglesias's-Workspace~8ed38677-b8b8-4acf-8fef-a51f7e2a1b5a/collection/44452864-f4ea11c1-a145-474b-b437-c145c4a5be9e?action=share&source=collection_link&creator=44452864"
+	},
+	"item": [
+		{
+			"name": "/posts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 (OK)\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response is a non-empty array\r",
+							"pm.test(\"Response is a non-empty array\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"array\").that.is.not.empty;\r",
+							"});\r",
+							"\r",
+							"// 3. Validate all posts have the required fields\r",
+							"pm.test(\"All posts have required fields\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    response.forEach(post => {\r",
+							"        pm.expect(post).to.have.property(\"id\");\r",
+							"        pm.expect(post).to.have.property(\"title\");\r",
+							"        pm.expect(post).to.have.property(\"author\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 4. Check the data types of each field\r",
+							"pm.test(\"Fields have correct data types\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    response.forEach(post => {\r",
+							"        pm.expect(post.id).to.be.a(\"string\");\r",
+							"        pm.expect(post.title).to.be.a(\"string\");\r",
+							"        pm.expect(post.author).to.be.a(\"string\");\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/posts",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/posts/{id}",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.variables.set(\"postId\", 1);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 (OK)\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response is a JSON object\r",
+							"pm.test(\"Response is a JSON object\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"object\");\r",
+							"});\r",
+							"\r",
+							"// 3. Validate the post has the required fields\r",
+							"pm.test(\"Post has required fields\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.have.property(\"id\");\r",
+							"    pm.expect(response).to.have.property(\"title\");\r",
+							"    pm.expect(response).to.have.property(\"author\");\r",
+							"});\r",
+							"\r",
+							"// 4. Validate that the returned ID matches the requested postId\r",
+							"pm.test(\"Returned post matches requested postId\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    const requestedId = pm.variables.get(\"postId\").toString();\r",
+							"    pm.expect(response.id.toString()).to.eql(requestedId);\r",
+							"});\r",
+							"\r",
+							"// 5. Check the data types of each field\r",
+							"pm.test(\"Fields have correct data types\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response.id).to.be.a(\"string\");\r",
+							"    pm.expect(response.title).to.be.a(\"string\");\r",
+							"    pm.expect(response.author).to.be.a(\"string\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/posts/{{postId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"posts",
+						"{{postId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/posts",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 201 (Created)\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response body is a JSON object\r",
+							"pm.test(\"Response is a JSON object\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"object\");\r",
+							"});\r",
+							"\r",
+							"// 3. Validate that the response includes the required fields\r",
+							"pm.test(\"Response has required fields\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.have.property(\"id\");\r",
+							"    pm.expect(response).to.have.property(\"title\");\r",
+							"    pm.expect(response).to.have.property(\"author\");\r",
+							"});\r",
+							"\r",
+							"// 4. Validate that the sent title and author match the response\r",
+							"pm.test(\"Title and author match\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    const requestData = JSON.parse(pm.request.body.raw);\r",
+							"    pm.expect(response.title).to.eql(requestData.title);\r",
+							"    pm.expect(response.author).to.eql(requestData.author);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"packages": {},
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"title\": \"Title Test 1\",\r\n  \"author\": \"Author Test 1\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/posts",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/posts/{id}",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 (OK)\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response is a JSON object\r",
+							"pm.test(\"Response is a JSON object\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"object\");\r",
+							"});\r",
+							"\r",
+							"// 3. Validate that the post has the required fields\r",
+							"pm.test(\"Post has required fields\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.have.property(\"id\");\r",
+							"    pm.expect(response).to.have.property(\"title\");\r",
+							"    pm.expect(response).to.have.property(\"author\");\r",
+							"});\r",
+							"\r",
+							"// 4. Validate that the returned ID matches the requested postId\r",
+							"pm.test(\"Returned post matches requested postId\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    const requestedId = pm.variables.get(\"postId\").toString();\r",
+							"    pm.expect(response.id.toString()).to.eql(requestedId);\r",
+							"});\r",
+							"\r",
+							"// 5. Verify that the post data has been correctly updated\r",
+							"pm.test(\"Post data has been updated\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    const requestData = JSON.parse(pm.request.body.raw);\r",
+							"    pm.expect(response.title).to.eql(requestData.title);\r",
+							"    pm.expect(response.author).to.eql(requestData.author);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.sendRequest({\r",
+							"    url: 'http://localhost:3000/posts',\r",
+							"    method: 'GET'\r",
+							"}, function (err, res) {\r",
+							"    if (err) {\r",
+							"        console.error('Error fetching posts:', err);\r",
+							"    } else {\r",
+							"        const posts = res.json();\r",
+							"        if (posts.length > 0) {\r",
+							"            const lastPost = posts[posts.length - 1];\r",
+							"            pm.variables.set('postId', lastPost.id);\r",
+							"        } else {\r",
+							"            console.warn('No posts found.');\r",
+							"        }\r",
+							"    }\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Updated Title 1\",\r\n    \"author\": \"Updated Author 1\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/posts/{{postId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"posts",
+						"{{postId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/posts/{id}",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.sendRequest({\r",
+							"    url: 'http://localhost:3000/posts',\r",
+							"    method: 'GET'\r",
+							"}, function (err, res) {\r",
+							"    if (err) {\r",
+							"        console.error('Error fetching posts:', err);\r",
+							"    } else {\r",
+							"        const posts = res.json();\r",
+							"        if (posts.length > 0) {\r",
+							"            const lastPost = posts[posts.length - 1];\r",
+							"            pm.variables.set('postId', lastPost.id);\r",
+							"        } else {\r",
+							"            console.warn('No posts found.');\r",
+							"        }\r",
+							"    }\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 or 204 (OK / No Content)\r",
+							"pm.test(\"Status code is 200 or 204\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 204]); \r",
+							"});\r",
+							"\r",
+							"// 2. Make sure the post was deleted by trying to GET it and expecting a 404\r",
+							"pm.test(\"Post is deleted\", function () {\r",
+							"    const postId = pm.variables.get(\"postId\");\r",
+							"\r",
+							"    pm.sendRequest({\r",
+							"        url: `http://localhost:3000/posts/${postId}`,\r",
+							"        method: 'GET'\r",
+							"    }, function (err, res) {\r",
+							"        if(err) {\r",
+							"            console.error(err);\r",
+							"        } else {\r",
+							"            pm.expect(res).to.have.property('status').that.eql(404);\r",
+							"        }\r",
+							"    });\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/posts/{{postId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"posts",
+						"{{postId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/comments",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 (OK)\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response is a non-empty array\r",
+							"pm.test(\"Response is a non-empty array\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"array\").that.is.not.empty;\r",
+							"});\r",
+							"\r",
+							"// 3. Validate all comments have the required fields\r",
+							"pm.test(\"Each comment has required fields\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    response.forEach(comment => {\r",
+							"        pm.expect(comment).to.have.property(\"id\");\r",
+							"        pm.expect(comment).to.have.property(\"body\");\r",
+							"        pm.expect(comment).to.have.property(\"postId\");\r",
+							"    });\r",
+							"});\r",
+							"\r",
+							"// 4. Check the data types of each field\r",
+							"pm.test(\"Fields have correct data types\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    response.forEach(comment => {\r",
+							"        pm.expect(comment.id).to.be.a(\"string\");\r",
+							"        pm.expect(comment.body).to.be.a(\"string\");\r",
+							"        pm.expect(comment.postId).to.be.a(\"number\");\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/comments",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"comments"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/comments/{id}",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 (OK)\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response is a JSON object\r",
+							"pm.test(\"Response is a JSON object\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"object\");\r",
+							"});\r",
+							"\r",
+							"// 3. Validate that the comment has the required fields\r",
+							"pm.test(\"Comment has required fields\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.have.property(\"id\");\r",
+							"    pm.expect(response).to.have.property(\"body\");\r",
+							"    pm.expect(response).to.have.property(\"postId\");\r",
+							"});\r",
+							"\r",
+							"// 4. Validate that the returned ID matches the requested commentId\r",
+							"pm.test(\"Returned comment matches requested commentId\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    const requestedId = pm.variables.get(\"commentId\").toString();\r",
+							"    pm.expect(response.id.toString()).to.eql(requestedId);\r",
+							"});\r",
+							"\r",
+							"// 5. Check the data types of each field\r",
+							"pm.test(\"Fields have correct data types\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response.id).to.be.a(\"string\");\r",
+							"    pm.expect(response.body).to.be.a(\"string\");\r",
+							"    pm.expect(response.postId).to.be.a(\"number\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.sendRequest({\r",
+							"    url: 'http://localhost:3000/comments',\r",
+							"    method: 'GET'\r",
+							"}, function (err, res) {\r",
+							"    if (err) {\r",
+							"        console.error('Error fetching comments:', err);\r",
+							"    } else {\r",
+							"        const comments = res.json();\r",
+							"        if (comments.length > 0) {\r",
+							"            const lastComment = comments[comments.length - 1];\r",
+							"            pm.variables.set('commentId', lastComment.id);\r",
+							"        } else {\r",
+							"            console.warn('No comments found.');\r",
+							"        }\r",
+							"    }\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/comments/{{commentId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"comments",
+						"{{commentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/comments",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 201 (Created)\r",
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response body is a JSON object\r",
+							"pm.test(\"Response is a JSON object\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"object\");\r",
+							"});\r",
+							"\r",
+							"// 3. Validate that the response includes the required fields\r",
+							"pm.test(\"Response has required fields\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.have.property(\"id\");\r",
+							"    pm.expect(response).to.have.property(\"body\");\r",
+							"    pm.expect(response).to.have.property(\"postId\");\r",
+							"});\r",
+							"\r",
+							"// 4. Validate that the sent body and postId match the response\r",
+							"pm.test(\"Body and postId match\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    const requestData = JSON.parse(pm.request.body.raw);\r",
+							"    pm.expect(response.body).to.eql(requestData.body);\r",
+							"    pm.expect(response.postId.toString()).to.eql(requestData.postId.toString());\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"body\": \"Comment Test 1\",\r\n  \"postId\": \"1\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/comments",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"comments"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/comments/{id}",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 (OK)\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response is a JSON object\r",
+							"pm.test(\"Response is a JSON object\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"object\");\r",
+							"});\r",
+							"\r",
+							"// 3. Validate that the comment has the required fields\r",
+							"pm.test(\"Comment has required fields\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.have.property(\"id\");\r",
+							"    pm.expect(response).to.have.property(\"body\");\r",
+							"    pm.expect(response).to.have.property(\"postId\");\r",
+							"});\r",
+							"\r",
+							"// 4. Validate that the returned ID matches the requested commentId\r",
+							"pm.test(\"Returned comment matches requested commentId\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    const requestedId = pm.variables.get(\"commentId\").toString();\r",
+							"    pm.expect(response.id.toString()).to.eql(requestedId);\r",
+							"});\r",
+							"\r",
+							"// 5. Verify that the comment data has been correctly updated\r",
+							"pm.test(\"Comment data has been updated\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    const requestData = JSON.parse(pm.request.body.raw);\r",
+							"    pm.expect(response.body).to.eql(requestData.body);\r",
+							"    pm.expect(response.postId.toString()).to.eql(requestData.postId.toString());\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.sendRequest({\r",
+							"    url: 'http://localhost:3000/comments',\r",
+							"    method: 'GET'\r",
+							"}, function (err, res) {\r",
+							"    if (err) {\r",
+							"        console.error('Error fetching comments:', err);\r",
+							"    } else {\r",
+							"        const comments = res.json();\r",
+							"        if (comments.length > 0) {\r",
+							"            const lastComment = comments[comments.length - 1];\r",
+							"            pm.variables.set('commentId', lastComment.id);\r",
+							"        } else {\r",
+							"            console.warn('No comments found to update.');\r",
+							"        }\r",
+							"    }\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"body\": \"Updated Comment 1\",\r\n  \"postId\": \"1\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/comments/{{commentId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"comments",
+						"{{commentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/comments/{id}",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"pm.sendRequest({\r",
+							"    url: 'http://localhost:3000/comments',\r",
+							"    method: 'GET'\r",
+							"}, function (err, res) {\r",
+							"    if (err) {\r",
+							"        console.error('Error fetching comments:', err);\r",
+							"    } else {\r",
+							"        const comments = res.json();\r",
+							"        if (comments.length > 0) {\r",
+							"            const lastComment = comments[comments.length - 1];\r",
+							"            pm.variables.set('commentId', lastComment.id);\r",
+							"        } else {\r",
+							"            console.warn('No comments found.');\r",
+							"        }\r",
+							"    }\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 or 204 (OK / No Content)\r",
+							"pm.test(\"Status code is 200 or 204\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 204]); \r",
+							"});\r",
+							"\r",
+							"// 2. Make sure the comment was deleted by trying to GET it and expecting a 404\r",
+							"pm.test(\"Comment is deleted\", function () {\r",
+							"    const commentId = pm.variables.get(\"commentId\");\r",
+							"\r",
+							"    pm.sendRequest({\r",
+							"        url: `http://localhost:3000/comments/${commentId}`,\r",
+							"        method: 'GET'\r",
+							"    }, function (err, res) {\r",
+							"        if(err) {\r",
+							"            console.error(err);\r",
+							"        } else {\r",
+							"            pm.expect(res).to.have.property('status').that.eql(404);\r",
+							"        }\r",
+							"    });\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/comments/{{commentId}}",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"comments",
+						"{{commentId}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/profile",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Verify the response status code is 200 (OK)\r",
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"// 2. Check if the response is an object\r",
+							"pm.test(\"Response is an object\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.be.an(\"object\");\r",
+							"});\r",
+							"\r",
+							"// 3. Validate that the profile has the required field 'name'\r",
+							"pm.test(\"Profile has required field 'name'\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response).to.have.property(\"name\");\r",
+							"});\r",
+							"\r",
+							"// 4. Check the data type of 'name' field\r",
+							"pm.test(\"Name field has correct data type\", function () {\r",
+							"    const response = pm.response.json();\r",
+							"    pm.expect(response.name).to.be.a(\"string\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/profile",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"profile"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
